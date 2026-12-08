@@ -1,6 +1,7 @@
 package rpg.main;
 
 import rpg.combat.CombatEngine;
+import rpg.combat.events.ConsoleCombatListener;
 import rpg.entities.Combatant;
 import rpg.entities.Team;
 import rpg.items.TypeWeapon;
@@ -26,15 +27,15 @@ public class Main {
 
 
         // ARMAS ALIADAS
-        Weapon ironSword = new Weapon("Iron Sword", 16, 100, 60, TypeWeapon.PHYSICAL);
-        Weapon longBow = new Weapon("Long Bow", 12, 100, 20, TypeWeapon.RANGED);
-        Weapon magicStaff = new Weapon("Magic Staff", 14, 100, 10, TypeWeapon.STAFF);
+        Weapon ironSword = new Weapon("Iron Sword", 0, 100, 60, TypeWeapon.PHYSICAL);
+        Weapon longBow = new Weapon("Long Bow", 0, 100, 20, TypeWeapon.RANGED);
+        Weapon magicStaff = new Weapon("Magic Staff", 0, 100, 10, TypeWeapon.STAFF);
 
 
         // ARMAS ENEMIGAS
-        Weapon battleAxe = new Weapon("Battle Axe", 15, 100, 45, TypeWeapon.PHYSICAL);
-        Weapon crossbow = new Weapon("Crossbow", 11, 100, 25, TypeWeapon.RANGED);
-        Weapon cursedStaff = new Weapon("Cursed Staff", 13, 100, 10, TypeWeapon.STAFF);
+        Weapon battleAxe = new Weapon("Battle Axe", 0, 100, 45, TypeWeapon.PHYSICAL);
+        Weapon crossbow = new Weapon("Crossbow", 0, 100, 25, TypeWeapon.RANGED);
+        Weapon cursedStaff = new Weapon("Cursed Staff", 0, 100, 10, TypeWeapon.STAFF);
 
         //EQUIPAMIENTO
         warrior.equipWeapon(ironSword);
@@ -56,7 +57,12 @@ public class Main {
 
         CombatEngine pvp1 = new CombatEngine(allies, enemies);
 
+        ConsoleCombatListener console = new ConsoleCombatListener();
+
+        pvp1.setCombatListener(console);
+
         pvp1.startCombat();
+
 
 
 

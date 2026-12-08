@@ -1,16 +1,27 @@
 # Registro de combate
 
-**Estado:** Implementado en consola; desacoplamiento pendiente.
+**Estado:** Desacoplado del motor; implementado mediante ConsoleCombatListener.
 
-`processTick()` usa `System.out.printf()` con `[%.0f ms]`, nombre del atacante, objetivo y `%.2f` para el daño. El daño devuelto por `attack()` proviene de la diferencia de salud del objetivo; los dos decimales son formato de presentación, no una modificación del valor interno.
+Main registra el receptor con setCombatListener(). ConsoleCombatListener.onEvent() distingue los cinco tipos mediante instanceof con pattern matching.
 
-Al finalizar normalmente, el motor anuncia al equipo superviviente. Para JavaFX se plantea emitir datos/eventos independientes de la consola; todavía no existe ese mecanismo.
+| Evento | Presentación |
+|---|---|
+| CombatStartedEvent | Tiempo inicial, equipos ordenados y resumen de participantes |
+| AttackEvent | Tiempo, atacante, objetivo y daño efectivo |
+| WeaponBrokenEvent | Tiempo, propietario y nombre del arma fragmentada |
+| DeathEvent | Tiempo, atacante y derrotado |
+| CombatFinishedEvent | Victoria o mensaje de detención por empate |
 
-**Fuente:** `rpg/combat/CombatEngine.java; rpg/entities/Entity.java`.
+Combatant.toString() presenta nombre, HP actual/máximo con un decimal y arma. printf() emplea %.0f para tiempo, %.2f para daño, %s para texto y %n para salto de línea. El formato no cambia valores internos.
 
-## Notas relacionadas
+El daño efectivo es la diferencia de salud. El ataque se notifica antes de sus consecuencias. El evento final contiene el tiempo aunque la consola no lo imprime actualmente. No hay historial persistente; la futura UI consumirá datos, no analizará texto.
 
-- [[Sistema de combate]]
+**Fuente:** rpg/combat/events/ConsoleCombatListener.java, rpg/entities/Combatant.java.
+
+## Relacionado
+
+- [[Sistema de eventos del combate]]
+- [[Formato de texto y toString]]
 - [[Precisión decimal]]
 - [[Arquitectura del RPG]]
 - [[Ciclo de vida del combate]]

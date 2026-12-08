@@ -1,8 +1,8 @@
 # Sistema de combate
 
-**Estado:** Funcional en consola; probado manualmente.
+**Estado:** Funcional en consola; diez pruebas de integración temporal superadas (08/12/2026).
 
-`CombatEngine` coordina dos listas `ArrayList<Combatant>` y ejecuta ataques automáticamente hasta que un equipo no tiene combatientes vivos.
+`CombatEngine` coordina dos listas `ArrayList<Combatant>` y ejecuta ataques automáticamente hasta que un equipo no tiene combatientes vivos o se alcanzan 60 000 ms simulados. Ambos equipos deben comenzar con supervivientes.
 
 ## Mapa del sistema
 
@@ -12,12 +12,14 @@
 - [[Programación de ataques]]: cadencia individual.
 - [[Formaciones automáticas]] y [[Selección de objetivos]]: orden lógico y objetivos vivos.
 - [[Bloqueo de equipamiento]]: impide cambiar armas durante la batalla.
-- [[Registro de combate]]: mensajes actuales y desacoplamiento pendiente.
+- [[Registro de combate]]: presentación desacoplada mediante ConsoleCombatListener.
+- [[Sistema de eventos del combate]]: cinco eventos y receptor opcional.
+- [[Resultados y límite de combate]]: victorias y empate.
 - [[Pruebas de combate]]: resultados registrados y casos pendientes.
 
 ## Prioridad
 
-La separación del ciclo de vida está implementada y la ejecución completa se verificó en consola. Siguiente objetivo: desacoplar los registros de combate de System.out. JavaFX representará el estado, sin decidir las reglas.
+La separación del ciclo de vida está implementada y la ejecución completa se verificó en consola. El desacoplamiento y los casos principales ya están probados. Siguiente objetivo: JavaFX representará el estado, sin decidir las reglas.
 
 **Fuente:** `rpg/combat/CombatEngine.java`, `CombatState.java` y `rpg/entities/Combatant.java`.
 

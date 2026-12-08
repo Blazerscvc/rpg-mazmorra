@@ -6,6 +6,8 @@
 
 La fuerza habilita el equipamiento; la velocidad programa ataques. El daño proviene del arma. Maná y agilidad todavía no influyen en el combate; no hay consumo de maná ni habilidades implementadas.
 
+Combatant.toString() resume nombre, salud actual/máxima y arma; no modifica estadísticas. Ver [[Formato de texto y toString]].
+
 **Fuente:** `rpg/entities/Combatant.java; Team.java`.
 
 ## Notas relacionadas

@@ -3,7 +3,7 @@ package rpg.entities;
 import rpg.items.TypeWeapon;
 import rpg.items.Weapon;
 
-public class Combatant extends Entity { //Entidad PvE & PVP
+public class Combatant extends Entity { //Entidad
     private double mana;
     private double maxMana;
     private double agility;
@@ -120,5 +120,14 @@ public class Combatant extends Entity { //Entidad PvE & PVP
             return;
         }
         this.equippedWeapon = weapon;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s | HP: %.1f/%.1f | Arma: %s",
+                getName(),
+                getHealth(),
+                getMaxHealth(),
+                getEquippedWeapon().getName());
     }
 }

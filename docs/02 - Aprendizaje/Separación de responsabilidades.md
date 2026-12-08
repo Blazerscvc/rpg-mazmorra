@@ -2,7 +2,7 @@
 
 **Estado:** Concepto aplicado.
 
-El motor separa preparación, avance, limpieza y anuncio del resultado en initCombat(), advanceTick(), finishCombat() y announceWinner(). startCombat() coordina esos métodos. Las operaciones públicas comprueban sus precondiciones aunque el coordinador también controle el flujo. Combatant solicita el desgaste y Weapon controla sus límites. La siguiente separación consiste en desacoplar la presentación de consola de las reglas.
+El motor separa preparación, avance, limpieza y anuncio del resultado en initCombat(), advanceTick(), finishCombat() y announceWinner(). startCombat() coordina esos métodos. Las operaciones públicas comprueban sus precondiciones aunque el coordinador también controle el flujo. Combatant solicita el desgaste y Weapon controla sus límites. La presentación ya está desacoplada: el motor produce eventos y ConsoleCombatListener los representa. processTeamAttacks() reúne la lógica compartida.
 
 ## Notas relacionadas
 
@@ -10,4 +10,6 @@ El motor separa preparación, avance, limpieza y anuncio del resultado en initCo
 - [[Registro de combate]]
 - [[Desgaste al atacar]]
 - [[Encapsulación]]
+- [[Sistema de eventos del combate]]
+- [[DRY y refactorización]]
 - [[Conceptos de Java]]

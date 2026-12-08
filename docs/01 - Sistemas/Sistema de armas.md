@@ -21,7 +21,7 @@
 
 ## Límites
 
-`attack()` aplica el daño y después solicita [[Desgaste al atacar]] de un punto. El yunque, inventario y efectos especiales son planes, no sistemas implementados.
+`attack()` aplica el daño y después solicita [[Desgaste al atacar]] de un punto. El motor emite WeaponBrokenEvent al detectar la transición de fragmentación. Ver [[Sistema de eventos del combate]]. El yunque, inventario y efectos especiales son planes, no sistemas implementados.
 
 **Fuente:** `rpg/items/Weapon.java`, `SpecialWeapon.java`, `TypeWeapon.java`, `rpg/entities/Combatant.java`.
 

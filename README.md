@@ -1,4 +1,4 @@
-# ⚔️ RPG Mazmorra
+# RPG Mazmorra
 
 **RPG de mazmorras con combate automático por equipos, desarrollado en Java.**
 
@@ -8,13 +8,13 @@ El proyecto nace como una iniciativa de aprendizaje para profundizar en **progra
 
 El objetivo es construir progresivamente un **MVP jugable**, priorizando las mecánicas fundamentales antes de incorporar sistemas más complejos.
 
-## 🎮 Demostración del combate
+## Demostración del combate
 
 Actualmente RPG Mazmorra permite simular enfrentamientos automáticos entre equipos mediante la consola de Java.
 
 Cada combatiente tiene su propia velocidad de ataque y actúa cuando el tiempo simulado alcanza su siguiente ataque. La formación determina qué personajes serán seleccionados primero como objetivos.
 
-**Ejemplo real de un combate 3 vs. 3 (salida abreviada):**
+**Ejemplo histórico antes de incorporar eventos (salida abreviada):**
 
 ```text
 [560 ms] Archer ataca a Bandit: 8,57 de daño.
@@ -30,11 +30,13 @@ Cada combatiente tiene su propia velocidad de ataque y actúa cuando el tiempo s
 El ganador es el equipo aliado
 ```
 
+El registro actual usa ConsoleCombatListener e incluye inicio, ataques, fragmentación, derrotas y resultado. El Main actual emplea armas de daño cero para demostrar el empate a 60.000 ms; el ejemplo anterior corresponde a una prueba histórica.
+
 Los tiempos corresponden a una **simulación**, no a segundos reales de espera. El separador decimal mostrado depende de la configuración regional del sistema.
 
 Se han realizado pruebas manuales de combate 3 vs. 3 con diferentes formaciones. Estas pruebas permitieron comprobar que el orden de los personajes puede influir en la duración del enfrentamiento y en el número de supervivientes.
 
-## 🚀 Cómo ejecutar el proyecto
+## Cómo ejecutar el proyecto
 
 ### Requisitos
 
@@ -63,7 +65,7 @@ mvn compile
 java -cp target/classes rpg.main.Main
 ```
 
-El programa iniciará automáticamente un combate entre dos equipos y mostrará los ataques, el daño efectivo y el equipo ganador en consola.
+El programa iniciará automáticamente un combate y mostrará la composición de equipos, ataques, daño efectivo, fragmentaciones, derrotas y resultado en consola según los eventos generados.
 
 ### Ejecución desde IntelliJ IDEA
 
@@ -73,7 +75,7 @@ También puedes abrir el proyecto en IntelliJ IDEA, permitir que Maven cargue su
 src/main/java/rpg/main/Main.java
 ```
 
-## ✅ Funcionalidades implementadas
+## Funcionalidades implementadas
 
 ### Entidades y estadísticas
 
@@ -100,7 +102,10 @@ src/main/java/rpg/main/Main.java
 - Ataques programados según la velocidad individual.
 - Procesamiento por ticks de 10 ms mediante `advanceTick()`, con reloj por instancia y reinicio de temporizadores.
 - Selección de objetivos vivos.
-- Detección automática del equipo ganador.
+- Validación de supervivientes en ambos equipos antes de iniciar.
+- CombatResult: victorias y empate a 60.000 ms; victoria prioritaria en el tick límite.
+- Tiempo final sin incremento adicional y lógica compartida en processTeamAttacks().
+- Cinco eventos con CombatListener opcional y presentación en ConsoleCombatListener.
 - Registro de ataques y daño efectivo con dos decimales.
 
 ### Formaciones automáticas
@@ -117,7 +122,7 @@ Actualmente, cada atacante selecciona al primer combatiente vivo del equipo cont
 
 Esto permite que los personajes de primera línea reciban los ataques antes que los de retaguardia.
 
-## 🗺️ Roadmap
+## Roadmap
 
 ### Fase 1 — Fundamentos del combate
 
@@ -130,17 +135,19 @@ Esto permite que los personajes de primera línea reciban los ataques antes que 
 - [x] Procesamiento de ataques por instante simulado (`processTick`).
 - [x] Mejorar la presentación de los registros de combate.
 - [x] Corregir residuos de precisión en la vida.
-- [ ] Incorporar pruebas automatizadas.
+- [x] Ejecutar diez pruebas programáticas temporales (10/10).
+- [ ] Suite persistente de pruebas si se decide posteriormente.
 
 ### Fase 2 — MVP jugable
 
 - [x] Refactorización del motor para simulación por ticks individuales (`advanceTick`).
-- [ ] Desacoplar los registros de combate de la consola.
+- [x] Desacoplar los registros mediante eventos.
+- [x] Resolver tiempo final, equipos inválidos y límite temporal.
+- [ ] Interfaz gráfica inicial con JavaFX (siguiente prioridad).
 - [ ] Preparación del equipo antes del combate.
 - [ ] Habilidades básicas y tiempos de reutilización (*cooldowns*).
 - [ ] Exploración sencilla de mazmorras.
 - [ ] Progresión básica de personajes.
-- [ ] Interfaz gráfica inicial con JavaFX.
 - [ ] Ciclo jugable de preparación, combate y recompensa.
 
 ### Fase 3 — Expansiones futuras
@@ -155,7 +162,7 @@ Esto permite que los personajes de primera línea reciban los ataques antes que 
 
 Las funcionalidades y prioridades pueden cambiar conforme evolucione el proyecto.
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 | Tecnología        | Uso                                |
 | ----------------- | ---------------------------------- |
@@ -165,7 +172,7 @@ Las funcionalidades y prioridades pueden cambiar conforme evolucione el proyecto
 | Git y GitHub      | Control de versiones               |
 | JavaFX (previsto) | Futura interfaz gráfica            |
 
-## 📌 Estado actual
+## Estado actual
 
 **En desarrollo — Prototipo de combate automático funcional.**
 
@@ -175,11 +182,11 @@ El sistema cuenta con estadísticas, equipamiento, cálculo de daño, tiempos de
 
 Se han realizado pruebas manuales para comprobar el funcionamiento del motor y corregir problemas detectados durante las simulaciones.
 
-Todavía no existe una suite de pruebas automatizadas.
+El 8 de diciembre de 2026 se ejecutaron diez pruebas programáticas temporales, todas superadas (victorias, empate, equipos vacíos, ausencia de listener, arma especial, ticks manuales y victoria en el límite). El autor restauró Main y decidió no conservar una clase de pruebas. No existe suite persistente ni JUnit.
 
 **RPG Mazmorra aún no es un videojuego completo.** Las mecánicas de exploración, progresión e interacción necesarias para el MVP siguen en desarrollo.
 
-## 📚 Propósito del proyecto
+## Propósito del proyecto
 
 RPG Mazmorra es una iniciativa de aprendizaje personal, no una entrega académica.
 
