@@ -8,7 +8,7 @@ El proyecto tiene como objetivo profundizar en programación orientada a objetos
 
 ## Estado actual
 
-El motor de combate automático ya es funcional y permite simular enfrentamientos entre equipos desde la consola. La siguiente etapa es el desarrollo de una interfaz gráfica con JavaFX.
+El motor de combate automático ya es funcional y permite simular enfrentamientos entre equipos desde la consola. La vista de combate en JavaFX ya está conectada al motor: muestra tarjetas con nombre, barra de vida y HP con un decimal, avanza con un `Timeline` proporcional, marca caídos y muestra el resultado en un banner inferior. Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados y reinicio.
 
 ## Demostración del combate
 
@@ -53,6 +53,15 @@ Los tiempos corresponden a una simulación, no a tiempo real de espera.
 - Resolución de victorias y empates, con un límite de 60 segundos simulados.
 - Sistema de eventos independiente de la presentación, con registro de combate en consola.
 
+### Interfaz JavaFX (vista de combate)
+
+- Tarjetas por combatiente con nombre, barra de vida y HP numérico con un decimal.
+- Avance proporcional: `Timeline` de 200 ms que ejecuta 50 ticks de 10 ms del motor (escala en constantes de `TableTest`).
+- `CombatViewListener` sincroniza las tarjetas con los eventos del motor mediante un `Map<Combatant, CombatantCard>`.
+- Los caídos permanecen en su sitio, atenuados y marcados con texto.
+- Banner inferior con victoria, derrota o empate y duración simulada.
+- Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados (`CombatSummary`) y reinicio por reconstrucción.
+
 ### Formaciones automáticas
 
 Los equipos se organizan según el tipo de arma equipada.
@@ -88,15 +97,23 @@ cd rpg-mazmorra
 mvn compile
 ```
 
-3. Ejecutar el combate:
+3. Ejecutar el combate por consola:
 
 ```bash
 java -cp target/classes rpg.main.Main
 ```
 
+4. Ejecutar la vista de combate JavaFX:
+
+```bash
+mvn javafx:run
+```
+
+El plugin `javafx-maven-plugin` está configurado en `pom.xml` con `rpg.ui.TableTest` como clase principal. El escenario de la vista es provisional (1 vs. 1).
+
 ### Desde IntelliJ IDEA
 
-Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main()` de la clase `rpg.main.Main`.
+Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main()` de la clase `rpg.main.Main` (consola) o `rpg.ui.TableTest` (interfaz JavaFX).
 
 ## Roadmap
 
@@ -110,7 +127,7 @@ Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main
 
 ### Fase 2 — MVP jugable
 
-- [ ] Interfaz gráfica inicial con JavaFX.
+- [ ] Interfaz gráfica inicial con JavaFX (en curso: vista de combate funcional; faltan iconos, resultados y reinicio).
 - [ ] Preparación del equipo antes del combate.
 - [ ] Exploración sencilla de mazmorras.
 - [ ] Progresión básica y recompensas.
@@ -133,13 +150,13 @@ Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main
 | Maven | Compilación y gestión del proyecto |
 | IntelliJ IDEA | Entorno de desarrollo |
 | Git y GitHub | Control de versiones |
-| JavaFX (previsto) | Interfaz gráfica |
+| JavaFX (vista de combate) | Interfaz gráfica |
 
 ## Documentación
 
 La documentación técnica, las decisiones de diseño y los apuntes de aprendizaje se encuentran en la carpeta `docs`, organizada para su consulta en Obsidian.
 
-[Índice de documentación](docs/Inicio%20-%20RPG%20Mazmorra.md) · [Roadmap](docs/03%20-%20Desarrollo/Roadmap%20del%20MVP.md) · [Pruebas](docs/05%20-%20Pruebas/Pruebas%20de%20combate.md)
+[Índice de documentación](docs/Inicio%20-%20RPG%20Mazmorra.md) · [Roadmap](docs/03%20-%20Desarrollo/Roadmap%20del%20MVP.md) · [Pruebas](docs/05%20-%20Pruebas/Pruebas%20de%20combate.md) · [Interfaz del MVP](docs/04%20-%20Decisiones%20t%C3%A9cnicas/Interfaz%20del%20MVP.md)
 
 ## Licencia
 

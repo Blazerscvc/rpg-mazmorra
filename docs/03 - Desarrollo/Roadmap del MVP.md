@@ -11,13 +11,17 @@
 
 ## Prioridad siguiente
 
-- [ ] Configurar JavaFX en Maven.
-- [ ] Primera vista: ambos equipos, nombres, barras de vida, inicio y registro.
-- [ ] Conectar eventos y avance de ticks sin bloquear la interfaz.
-- [ ] Mostrar victoria o empate.
+- [x] Configurar JavaFX en Maven.
+- [x] Primera vista (sin iconos): ambos equipos, nombres, barras de vida y HP numérico.
+- [x] Conectar `Timeline` con `advanceTick()` y actualizar barras/HP con el motor real.
+- [x] Marcar caídos sin retirarlos y mostrar banner inferior de resultado.
+- [ ] Iconos por tipo de arma (incluye decidir `Fists` y armas especiales).
+- [ ] Escenario 3 vs. 3 y fuente única del escenario (hoy provisional 1 vs. 1 en `TableTest`).
+- [ ] Vista de resultados con `CombatSummary` y navegación opcional.
+- [ ] Reiniciar mediante reconstrucción del escenario.
 - [ ] Preparación de equipo, exploración básica y recompensas.
 - [ ] Verificar ciclo jugable completo.
 
-Mejoras técnicas no bloqueantes y suite persistente aplazadas. No ampliar innecesariamente el motor.
+Vista de combate verificada el 24/12/2026 con escenario provisional 1 vs. 1. La escala de reproducción y el alcance visual están en [[Interfaz del MVP]]. Mejoras técnicas no bloqueantes y suite persistente aplazadas. No ampliar innecesariamente el motor.
 
 Consultar [[Pruebas de combate]], [[Historial de desarrollo]], [[Pendientes técnicos del combate]] y [[Inicio - RPG Mazmorra]].

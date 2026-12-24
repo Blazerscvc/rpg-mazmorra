@@ -2,7 +2,7 @@
 
 > RPG de mazmorras con combate automático, desarrollado en Java.
 
-**Estado (08/12/2026):** primera etapa del motor funcional, diez pruebas superadas; MVP jugable en desarrollo.
+**Estado (24/12/2026):** motor funcional; vista de combate JavaFX conectada al motor real (tarjetas, HP decimal, `Timeline`, caídos y banner). Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados y reinicio.
 
 **Objetivo:** preparación de personajes, combate automático, exploración básica e interfaz JavaFX. Escribir y comprender personalmente el código.
 
@@ -26,7 +26,7 @@
 - [x] Separar registros de consola del motor.
 - [x] Resolver tiempo final, validación inicial y combate infinito.
 - [x] Ejecutar batería temporal de pruebas (10/10).
-- [ ] Primera interfaz JavaFX.
+- [ ] Primera interfaz JavaFX (vista de combate funcional; faltan iconos, resultados y reinicio).
 
 ## Avances
 
@@ -38,10 +38,25 @@
 - [x] Eventos de inicio, ataque, fragmentación, derrota y final.
 - [x] Lógica compartida en processTeamAttacks().
 - [x] CombatResult, empate a 60 segundos y prioridad de victoria en el límite.
+- [x] Vista de combate JavaFX conectada al motor: tarjetas reales, HP decimal, `Timeline` 50 ticks/200 ms, caídos atenuados y banner de resultado (24/12/2026).
+
+## Interfaz (24/12/2026)
+
+- [x] JavaFX 25 configurado en `pom.xml`; interfaz en `rpg.ui` (`TableTest`, `CombatantCard`, `CombatViewListener`) y `styles.css`.
+- [x] `CombatViewListener` guarda `Map<Combatant, CombatantCard>` y un callback `Consumer<CombatFinishedEvent>`; crea tarjetas en `CombatStartedEvent`, actualiza en `AttackEvent`/`DeathEvent` y avisa al terminar.
+- [x] `Timeline` de 200 ms que avanza hasta 50 `advanceTick()` mientras `RUNNING`; se detiene al quedar `FINISHED`. Escala en constantes de `TableTest`.
+- [x] Caídos: tarjeta atenuada y marcada con texto `(Caido)`; ambos equipos.
+- [x] Banner inferior de resultado con tiempo simulado; botón Iniciar deshabilitado en combate.
+- [x] Prueba visual (24/12/2026): 1 vs. 1 con Sword/Blade; HP y barras bajan con el motor, Bandit cae marcado y el banner muestra victoria aliada a 4,5 s.
+- [ ] Iconos por `TypeWeapon` (incluye decidir `Fists` y armas especiales).
+- [ ] Escenario 3 vs. 3 y fuente única del escenario (hoy provisional 1 vs. 1 en `TableTest`).
+- [ ] Vista de resultados con `CombatSummary` y navegación `Ver resultados` / `Volver al combate`.
+- [ ] Reiniciar mediante reconstrucción desde la fuente única.
+- [ ] Ver [[Interfaz del MVP]].
 
 ## Pruebas y límites
 
-[[Pruebas de combate]] conserva los resultados históricos y diez casos aprobados el 08/12/2026. El autor restauró Main y decidió no conservar la clase temporal. No existe suite persistente ni JUnit.
+[[Pruebas de combate]] conserva los resultados históricos y diez casos aprobados el 08/12/2026, más la verificación visual de la vista de combate del 24/12/2026. El autor restauró Main y decidió no conservar la clase temporal. No existe suite persistente ni JUnit.
 
 El Main actual usa seis armas de daño cero en un escenario 3 vs. 3 para demostrar el empate. Los registros provienen de ConsoleCombatListener. FINISHED no distingue fallos; referencias mutables, setter público y prioridad de ataques coincidentes siguen pendientes. Maná y agilidad no intervienen aún. Ver [[Pendientes técnicos del combate]].
 
@@ -53,7 +68,7 @@ Preparación, exploración y ciclo jugable; expansiones después del MVP.
 
 [GitHub — RPG Mazmorra](https://github.com/Blazerscvc/rpg-mazmorra)
 
-Carpetas numeradas: sistemas, aprendizaje, desarrollo, decisiones y pruebas. Carpeta privada, configuración Obsidian y GEMINI.md excluidos de Git.
+Carpetas numeradas: sistemas, aprendizaje, desarrollo, decisiones y pruebas.
 
 1. Priorizar un MVP jugable.
 2. El estudiante escribe Java; la IA orienta y revisa.

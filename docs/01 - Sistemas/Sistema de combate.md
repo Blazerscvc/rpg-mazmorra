@@ -1,6 +1,6 @@
 # Sistema de combate
 
-**Estado:** Funcional en consola; diez pruebas de integración temporal superadas (08/12/2026).
+**Estado:** Funcional en consola; diez pruebas de integración temporal superadas (08/12/2026); vista de combate JavaFX conectada al motor (24/12/2026).
 
 `CombatEngine` coordina dos listas `ArrayList<Combatant>` y ejecuta ataques automáticamente hasta que un equipo no tiene combatientes vivos o se alcanzan 60 000 ms simulados. Ambos equipos deben comenzar con supervivientes.
 
@@ -19,7 +19,7 @@
 
 ## Prioridad
 
-La separación del ciclo de vida está implementada y la ejecución completa se verificó en consola. El desacoplamiento y los casos principales ya están probados. Siguiente objetivo: JavaFX representará el estado, sin decidir las reglas.
+La separación del ciclo de vida está implementada y la ejecución completa se verificó en consola. El desacoplamiento y los casos principales ya están probados. La vista de combate JavaFX consume el estado mediante eventos y `advanceTick()` sin decidir reglas. Pendientes de interfaz: iconos, escenario 3 vs. 3, resultados y reinicio.
 
 **Fuente:** `rpg/combat/CombatEngine.java`, `CombatState.java` y `rpg/entities/Combatant.java`.
 

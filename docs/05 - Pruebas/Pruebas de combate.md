@@ -41,11 +41,25 @@ En los casos que usaron checkResult se comprobaron FINISHED, primer evento de in
 
 El autor decidió no guardar la clase temporal. Main volvió al escenario 3 vs. 3 (armas de daño cero según la revisión local). No existe suite persistente ni JUnit. Esta revisión no volvió a ejecutar las pruebas.
 
+## Vista de combate JavaFX (24/12/2026)
+
+Prueba visual asistida con `rpg.ui.TableTest` (Java 25 y JavaFX 25), ejecutado con `java` sobre `target/classes`; el clic en Iniciar se realizó por automatización local. Escenario provisional 1 vs. 1: Warrior (Sword, 200 HP, resistencia 100, velocidad 2) contra Bandit (Blade, 150 HP, resistencia 50, velocidad 1,5).
+
+Comprobado:
+
+- La ventana muestra dos tarjetas reales: Warrior `200,0 / 200,0 HP` y Bandit `150,0 / 150,0 HP`, con sus barras.
+- Al pulsar Iniciar Combate, el botón queda deshabilitado; a ~0,9 s reales de la ejecución, Warrior marcaba `170,0 / 200,0 HP` y Bandit `100,0 / 150,0 HP`.
+- Bandit cayó a `0,0 / 150,0 HP`: su tarjeta permaneció en su sitio, atenuada y marcada como `Bandit (Caido)`.
+- El banner inferior mostró `¡Victoria de los aliados! (Duración: 4,5 s)` y el combate quedó detenido; el botón siguió deshabilitado.
+- Sin excepciones en consola; solo avisos de JavaFX por acceso nativo restringido.
+
+No comprobado en esta ejecución: empate, victoria enemiga, caído aliado, iconos por arma, vista de resultados, reinicio ni varios combates consecutivos. Tampoco se midió automáticamente la duración real frente a la simulada ni existe suite persistente.
+
 ## Pendientes
 
 Consultar [[Casos pendientes]] y [[Pendientes técnicos del combate]].
 
-**Fuente:** registros compartidos por el autor, batería temporal y código local revisado el 08/12/2026.
+**Fuente:** registros compartidos por el autor, batería temporal, ejecución local del 24/12/2026 y código local revisado el 08/12/2026.
 
 ## Notas relacionadas
 

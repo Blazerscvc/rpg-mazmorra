@@ -1,0 +1,7 @@
+.ally-bar {
+    -fx-accent: blue;
+}
+
+.enemy-bar {
+    -fx-accent: red;
+}

@@ -24,4 +24,17 @@
 - [ ] Consumo diferido de referencias mutables si se introduce historial.
 - [ ] Suite persistente si se decide; no se conservó el Main temporal.
 
+## Interfaz del MVP (24/12/2026)
+
+- [x] Iniciar combate desde JavaFX y ver barras/HP actualizarse con el motor real (observado en 1 vs. 1).
+- [ ] Comprobar reproducción proporcional y duración esperada (victoria aliada observada a 4,5 s simulados; falta medir y probar empate/derrota).
+- [x] Verificar tarjetas caídas atenuadas y marcadas, sin desaparecer (observado con el enemigo; falta caído aliado).
+- [ ] Verificar banner inferior de victoria, derrota y empate (observada victoria aliada).
+- [ ] Abrir y cerrar la vista de resultados sin reiniciar el combate.
+- [ ] Reiniciar tras terminar: objetos nuevos, barras al máximo, registro/banner limpios y botón Iniciar habilitado.
+- [ ] Comprobar que no se duplican listeners, timelines ni motores tras varios reinicios.
+- [ ] Revisar iconos por tipo de arma y armas especiales/Fists.
+- [ ] Verificar que `WeaponBrokenEvent` no rompe la vista mientras se ignora.
+- [ ] Probar escenario 3 vs. 3 y varias ejecuciones seguidas.
+
 Resultados: [[Pruebas de combate]]. Revisión: [[Pendientes técnicos del combate]]. Prioridad: [[Roadmap del MVP]].
