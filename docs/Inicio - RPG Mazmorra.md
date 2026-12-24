@@ -13,6 +13,8 @@
 - [[Resultados y límite de combate]]
 - [[Sistema de armas]]
 - [[Sistema de entidades]]
+- [[Vista de combate JavaFX]]
+- [[Pendientes técnicos de la interfaz]]
 - [[Arquitectura del RPG]]
 - [[Conceptos de Java]]
 - [[Roadmap del MVP]]
@@ -52,7 +54,7 @@
 - [ ] Escenario 3 vs. 3 y fuente única del escenario (hoy provisional 1 vs. 1 en `TableTest`).
 - [ ] Vista de resultados con `CombatSummary` y navegación `Ver resultados` / `Volver al combate`.
 - [ ] Reiniciar mediante reconstrucción desde la fuente única.
-- [ ] Ver [[Interfaz del MVP]].
+- [ ] Ver [[Interfaz del MVP]], [[Vista de combate JavaFX]] y [[Pendientes técnicos de la interfaz]].
 
 ## Pruebas y límites
 

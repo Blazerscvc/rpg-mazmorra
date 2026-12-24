@@ -36,5 +36,9 @@
 - [ ] Revisar iconos por tipo de arma y armas especiales/Fists.
 - [ ] Verificar que `WeaponBrokenEvent` no rompe la vista mientras se ignora.
 - [ ] Probar escenario 3 vs. 3 y varias ejecuciones seguidas.
+- [ ] Comprobar que pulsar Iniciar con el botón deshabilitado no crea un segundo `Timeline`.
+- [ ] Verificar que el combate puede terminar en cualquier tick del paso sin excepciones al salir del bucle.
+- [ ] Comprobar la defensa `IllegalStateException` cuando falta una tarjeta en el mapa.
+- [ ] Revisar el formato decimal si se decide fijar un `Locale`.
 
-Resultados: [[Pruebas de combate]]. Revisión: [[Pendientes técnicos del combate]]. Prioridad: [[Roadmap del MVP]].
+Resultados: [[Pruebas de combate]]. Revisión: [[Pendientes técnicos del combate]], [[Pendientes técnicos de la interfaz]]. Prioridad: [[Roadmap del MVP]].

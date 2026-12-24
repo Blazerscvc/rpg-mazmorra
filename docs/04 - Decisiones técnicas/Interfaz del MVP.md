@@ -84,27 +84,25 @@ Se adopta la opción A: **reconstruir objetos nuevos**.
 
 FXML, Scene Builder, FXGL, sprites, animaciones de ataque, menú, exploración, preparación, inventario, ×2/×4, cancelar combate e historial persistente.
 
-## Implementación actual (24/12/2026)
+## Decisiones de implementación aplicadas (24/12/2026)
 
-- **Arranque (opción A):** `TableTest` construye un escenario provisional 1 vs. 1 (Warrior con Sword, Bandit con Blade), crea el `CombatEngine`, registra `CombatViewListener` y llama a `initCombat()` al abrir la ventana. Las tarjetas se ven ordenadas por formación antes de pulsar Iniciar. El motor queda `RUNNING` mientras espera; Iniciar solo deshabilita el botón y arranca el `Timeline`.
-- **Listener:** `rpg.ui.CombatViewListener` guarda `Map<Combatant, CombatantCard>`, los dos `VBox` y un `Consumer<CombatFinishedEvent>`. En `CombatStartedEvent` crea una tarjeta por combatiente con `addCards()`; en `AttackEvent` y `DeathEvent` busca la tarjeta por la referencia del evento y llama a `updateHealth()`, lanzando `IllegalStateException` si falta. `WeaponBrokenEvent` se ignora mientras la tarjeta no muestre el arma. En `CombatFinishedEvent` ejecuta el callback.
-- **Reproducción:** `Timeline` con `KeyFrame` de 200 ms que avanza hasta 50 `advanceTick()` mientras el estado sea `RUNNING`; al salir del bucle, si es `FINISHED`, detiene el `Timeline`. La escala vive en `FRAME_DURATION_MS = 200` y `TICKS_PER_FRAME = 50` en `TableTest`.
-- **Banner:** el callback del listener solo muestra el texto con resultado y duración en segundos; el `Timeline` lo para el handler del paso, no el callback.
-- **Tarjeta:** HP con formato `%.1f / %.1f HP` (coma decimal con la configuración regional en español); al morir, toda la tarjeta baja a opacidad 0.5 y el nombre pasa a `Nombre (Caido)`; al estar vivo se restaura el nombre y la opacidad a 1.0.
-- **Provisional:** el escenario 1 vs. 1, los iconos por `TypeWeapon` y la fuente única del escenario siguen pendientes; `CombatSummary`, vista de resultados y reinicio no están implementados.
+- **Arranque (opción A):** `TableTest` registra el listener y llama a `initCombat()` en `start()`, antes de mostrar la ventana. Las tarjetas aparecen ordenadas por formación antes de pulsar Iniciar; el motor queda `RUNNING` mientras espera y el botón solo deshabilita y arranca el `Timeline`. Se descarta llamar a `initCombat()` dentro del botón.
+- **Escala y parada:** 50 ticks por paso de 200 ms en `TableTest` (`FRAME_DURATION_MS = 200`, `TICKS_PER_FRAME = 50`). El bucle avanza solo mientras el estado es `RUNNING`; después del bucle, el handler detiene el `Timeline` si quedó `FINISHED`. El callback no para la animación.
+- **Listener y tarjetas:** `CombatViewListener` usa `Map<Combatant, CombatantCard>` por referencia y un callback `Consumer<CombatFinishedEvent>` para el final; lanza `IllegalStateException` si falta una tarjeta. `WeaponBrokenEvent` se ignora mientras la tarjeta no muestre el arma. La marca de caído es textual (`(Caido)`) y toda la tarjeta baja a opacidad 0.5; el caso vivo restaura nombre y opacidad.
+- **Banner:** el callback formatea victoria, derrota o empate y la duración en segundos; el botón Iniciar queda deshabilitado al arrancar.
+- **Estado:** el escenario sigue siendo provisional 1 vs. 1 dentro de `TableTest`; faltan iconos, escenario 3 vs. 3 con fuente única, `CombatSummary`, vista de resultados y reinicio.
+
+Detalle implementado y flujo: [[Vista de combate JavaFX]]. Deuda y decisiones abiertas: [[Pendientes técnicos de la interfaz]].
 
 ## Consecuencias y pendientes
 
-- Extraer el escenario provisional de `TableTest` a una fuente única reutilizable (3 vs. 3).
-- Definir iconos de `Fists` y armas especiales e integrarlos en la tarjeta.
-- Construir `CombatSummary` y la vista de resultados con navegación `Ver resultados` / `Volver al combate`.
-- Implementar reinicio por reconstrucción de objetos, tarjetas, listener, motor y `Timeline`.
-- Añadir rama de `WeaponBrokenEvent` en la vista cuando la tarjeta muestre estado del arma.
-- Probar empates, derrota enemiga, caído aliado, varios combates seguidos y ausencia de duplicados.
+El detalle de deuda y decisiones abiertas vive en [[Pendientes técnicos de la interfaz]]. Orden previsto: iconos, escenario 3 vs. 3 con fuente única, `CombatSummary`/vista de resultados, reinicio por reconstrucción y pruebas manuales completas (ver [[Casos pendientes]]).
 
 ## Relacionado
 
 - [[Arquitectura del RPG]]
+- [[Vista de combate JavaFX]]
+- [[Pendientes técnicos de la interfaz]]
 - [[Sistema de eventos del combate]]
 - [[Resultados y límite de combate]]
 - [[Ciclo de vida del combate]]

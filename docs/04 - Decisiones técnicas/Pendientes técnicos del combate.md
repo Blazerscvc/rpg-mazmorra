@@ -25,4 +25,4 @@
 - [ ] Separar mensaje de SpecialWeapon.setName() si se necesita modelo totalmente desacoplado.
 - [ ] Suite persistente de pruebas, si se decide; no conservar Main temporal.
 
-No son fallos observados en las diez pruebas aprobadas. Ver [[Casos pendientes]], [[Pruebas de combate]], [[Sistema de eventos del combate]], [[Decisiones técnicas]], [[Roadmap del MVP]].
+No son fallos observados en las diez pruebas aprobadas. Ver [[Casos pendientes]], [[Pruebas de combate]], [[Sistema de eventos del combate]], [[Decisiones técnicas]], [[Roadmap del MVP]]. La deuda de la capa visual está en [[Pendientes técnicos de la interfaz]].

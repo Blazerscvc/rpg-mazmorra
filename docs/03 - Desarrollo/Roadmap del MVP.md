@@ -22,6 +22,6 @@
 - [ ] Preparación de equipo, exploración básica y recompensas.
 - [ ] Verificar ciclo jugable completo.
 
-Vista de combate verificada el 24/12/2026 con escenario provisional 1 vs. 1. La escala de reproducción y el alcance visual están en [[Interfaz del MVP]]. Mejoras técnicas no bloqueantes y suite persistente aplazadas. No ampliar innecesariamente el motor.
+Vista de combate verificada el 24/12/2026 con escenario provisional 1 vs. 1. La escala de reproducción y el alcance visual están en [[Interfaz del MVP]]; el funcionamiento implementado en [[Vista de combate JavaFX]] y la deuda abierta en [[Pendientes técnicos de la interfaz]]. Mejoras técnicas no bloqueantes y suite persistente aplazadas. No ampliar innecesariamente el motor.
 
 Consultar [[Pruebas de combate]], [[Historial de desarrollo]], [[Pendientes técnicos del combate]] y [[Inicio - RPG Mazmorra]].

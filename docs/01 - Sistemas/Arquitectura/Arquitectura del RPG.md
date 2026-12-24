@@ -6,6 +6,8 @@ Proyecto Java con Maven. Paquetes: `rpg.entities` (Entity, Combatant, Team); `rp
 
 Decisión implementada: el motor conserva las reglas y el reloj simulado. `initCombat()` y `advanceTick()` permiten control externo; `startCombat()` conserva la ejecución por consola. `TableTest` registra `CombatViewListener` antes de `initCombat()`, que crea las tarjetas con `CombatStartedEvent`; el botón Iniciar arranca un `Timeline` que avanza 50 ticks cada 200 ms y el listener actualiza las tarjetas con los eventos. El motor no depende de JavaFX. También existe ConsoleCombatListener para Main. La interfaz construirá un `CombatSummary` final sin añadir un evento nuevo al motor. No existe historial persistente. SpecialWeapon.setName() conserva un mensaje propio; el desacoplamiento se refiere al motor. No se necesita una arquitectura compleja para el MVP.
 
+Detalle de la capa visual: [[Vista de combate JavaFX]]. Deuda y decisiones abiertas: [[Pendientes técnicos de la interfaz]].
+
 **Fuente:** `src/main/java/rpg; pom.xml`.
 
 ## Notas relacionadas
@@ -15,6 +17,8 @@ Decisión implementada: el motor conserva las reglas y el reloj simulado. `initC
 - [[Sistema de entidades]]
 - [[Ciclo de vida del combate]]
 - [[Sistema de eventos del combate]]
+- [[Vista de combate JavaFX]]
+- [[Pendientes técnicos de la interfaz]]
 - [[Interfaz del MVP]]
 - [[Conceptos de Java]]
 - [[Inicio - RPG Mazmorra]]

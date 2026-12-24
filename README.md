@@ -156,7 +156,7 @@ Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main
 
 La documentación técnica, las decisiones de diseño y los apuntes de aprendizaje se encuentran en la carpeta `docs`, organizada para su consulta en Obsidian.
 
-[Índice de documentación](docs/Inicio%20-%20RPG%20Mazmorra.md) · [Roadmap](docs/03%20-%20Desarrollo/Roadmap%20del%20MVP.md) · [Pruebas](docs/05%20-%20Pruebas/Pruebas%20de%20combate.md) · [Interfaz del MVP](docs/04%20-%20Decisiones%20t%C3%A9cnicas/Interfaz%20del%20MVP.md)
+[Índice de documentación](docs/Inicio%20-%20RPG%20Mazmorra.md) · [Roadmap](docs/03%20-%20Desarrollo/Roadmap%20del%20MVP.md) · [Pruebas](docs/05%20-%20Pruebas/Pruebas%20de%20combate.md) · [Vista de combate](docs/01%20-%20Sistemas/Interfaz/Vista%20de%20combate%20JavaFX.md) · [Interfaz del MVP](docs/04%20-%20Decisiones%20t%C3%A9cnicas/Interfaz%20del%20MVP.md)
 
 ## Licencia
 

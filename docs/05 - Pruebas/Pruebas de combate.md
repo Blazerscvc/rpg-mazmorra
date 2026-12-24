@@ -55,6 +55,8 @@ Comprobado:
 
 No comprobado en esta ejecución: empate, victoria enemiga, caído aliado, iconos por arma, vista de resultados, reinicio ni varios combates consecutivos. Tampoco se midió automáticamente la duración real frente a la simulada ni existe suite persistente.
 
+Detalle de la vista: [[Vista de combate JavaFX]]. Casos por cubrir: [[Casos pendientes]].
+
 ## Pendientes
 
 Consultar [[Casos pendientes]] y [[Pendientes técnicos del combate]].

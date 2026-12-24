@@ -35,3 +35,4 @@ Consultar [[Sistema de eventos del combate]], [[Resultados y límite de combate]
 - `CombatantCard`: HP con un decimal, tarjeta completa atenuada y marca textual `(Caido)`; el caso vivo restaura opacidad y nombre.
 - Prueba visual con escenario provisional 1 vs. 1 (Sword/Blade): barras y HP bajan con el motor; Bandit cae, permanece marcado y el banner anuncia victoria aliada a 4,5 s; sin excepciones.
 - Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, `CombatSummary`/vista de resultados y reinicio por reconstrucción. Ver [[Interfaz del MVP]] y [[Pruebas de combate]].
+- Documentación ampliada: [[Vista de combate JavaFX]], [[Pendientes técnicos de la interfaz]], apuntes de JavaFX en [[Conceptos de Java]] y estado/hoja de ruta revisados.
