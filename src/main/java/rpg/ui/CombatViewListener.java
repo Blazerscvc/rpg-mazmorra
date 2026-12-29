@@ -51,6 +51,10 @@ public class CombatViewListener implements CombatListener {
              card.updateHealth();
          } else if (event instanceof CombatFinishedEvent finalizado) {
              onFinished.accept(finalizado);
+         } else if (event instanceof WeaponBrokenEvent rotura) {
+             CombatantCard card = cards.get(rotura.weaponOwner());
+             validCard(card);
+             card.updateWeapon();
          }
     }
 }

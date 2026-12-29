@@ -57,6 +57,14 @@ No comprobado en esta ejecución: empate, victoria enemiga, caído aliado, icono
 
 Detalle de la vista: [[Vista de combate JavaFX]]. Casos por cubrir: [[Casos pendientes]].
 
+## Escenario 3 vs. 3 con fuente única (29/12/2026)
+
+- `ScenarioFactory.createDefault()` crea 6 combatientes con 6 armas propias y listas nuevas en cada llamada. Escenario: Warrior/Archer/Mage contra Bandit/Hunter/Sorcerer, con armas `PHYSICAL`, `RANGED` y `STAFF`; daño 5–6 y durabilidad 100.
+- `Scenario` rechaza listas `nulas` o vacías con `IllegalArgumentException`.
+- Compilación verificada con `javac` (Java 25) sobre todo `src/main/java` con JavaFX 25: salida 0.
+- Prueba reportada por el autor en ejecución (29/12/2026): las tarjetas muestran icono y nombre del arma y, cuando se rompe el `Long Bow`, el texto muestra `Shard of Long Bow` (rama `WeaponBrokenEvent` y `updateWeapon()` verificadas en la vista).
+- Pendiente de registrar: 6 tarjetas con ambos equipos, orden de formación con altas invertidas en la fábrica (debería seguir mostrando `PHYSICAL`, `RANGED`, `STAFF`), banner de resultado y varias ejecuciones seguidas.
+
 ## Pendientes
 
 Consultar [[Casos pendientes]] y [[Pendientes técnicos del combate]].

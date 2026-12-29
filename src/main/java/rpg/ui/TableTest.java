@@ -15,9 +15,9 @@ import javafx.util.Duration;
 import rpg.combat.CombatEngine;
 import rpg.combat.CombatState;
 import rpg.entities.Combatant;
-import rpg.entities.Team;
-import rpg.items.TypeWeapon;
-import rpg.items.Weapon;
+
+import rpg.setup.Scenario;
+import rpg.setup.ScenarioFactory;
 
 import java.util.ArrayList;
 
@@ -27,23 +27,14 @@ public class TableTest extends Application {
     private static final int TICKS_PER_FRAME = 50;
 
     private Timeline timeline;
+    private CombatSummary combatSummary;
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Combatant bandit = new Combatant("Bandit", 150, 100, 30, 20, 1.5, 50, Team.ENEMY);
-        Combatant warrior = new Combatant("Warrior", 200, 100, 50, 50, 2, 100, Team.ALLY);
 
-        Weapon sword = new Weapon("Sword", 25, 100, 10, TypeWeapon.PHYSICAL);
-        Weapon blade = new Weapon("Blade", 30, 100, 10, TypeWeapon.PHYSICAL);
-
-        bandit.equipWeapon(blade);
-        warrior.equipWeapon(sword);
-
-        ArrayList<Combatant> allies = new ArrayList<>();
-        ArrayList<Combatant> enemies = new ArrayList<>();
-
-        allies.add(warrior);
-        enemies.add(bandit);
+        Scenario scenario = ScenarioFactory.createDefault();
+        ArrayList<Combatant> allies = scenario.allies();
+        ArrayList<Combatant> enemies = scenario.enemies();
 
         VBox alliesBox = new VBox(10);
         VBox enemiesBox = new VBox(10);
@@ -51,12 +42,14 @@ public class TableTest extends Application {
         enemiesBox.getStyleClass().add("enemy-bar");
 
         Button startCombat = new Button("Iniciar Combate");
+        Button resultsButton = new Button("Ver resultados");
+        resultsButton.setDisable(true);
         Label upperMainText = new Label("RPG Mazmorra - Combate");
 
         CombatEngine engine = new CombatEngine(allies, enemies);
 
         Label banner = new Label();
-        VBox bottomBox = new VBox(8, banner, startCombat);
+        VBox bottomBox = new VBox(8, banner, startCombat, resultsButton);
 
 
         CombatViewListener combatViewListener = new CombatViewListener(alliesBox, enemiesBox, callback -> {
@@ -68,6 +61,8 @@ public class TableTest extends Application {
 
             double seconds = callback.time() / 1000.0;
             banner.setText(String.format("%s (Duración: %.1f s)", resultText, seconds));
+            combatSummary = CombatSummary.from(callback, allies, enemies);
+            resultsButton.setDisable(false);
         });
 
         BorderPane root = new BorderPane();
@@ -101,6 +96,10 @@ public class TableTest extends Application {
 
         Scene scene = new Scene(root, 800, 600);
         scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+        resultsButton.setOnAction(event -> {
+            ResultsView resultsView = new ResultsView(combatSummary, () -> scene.setRoot(root));
+            scene.setRoot(resultsView);
+        });
         primaryStage.setTitle("RPG Mazmorra");
         primaryStage.setScene(scene);
         primaryStage.show();

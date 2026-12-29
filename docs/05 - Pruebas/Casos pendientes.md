@@ -30,12 +30,13 @@
 - [ ] Comprobar reproducción proporcional y duración esperada (victoria aliada observada a 4,5 s simulados; falta medir y probar empate/derrota).
 - [x] Verificar tarjetas caídas atenuadas y marcadas, sin desaparecer (observado con el enemigo; falta caído aliado).
 - [ ] Verificar banner inferior de victoria, derrota y empate (observada victoria aliada).
-- [ ] Abrir y cerrar la vista de resultados sin reiniciar el combate.
-- [ ] Reiniciar tras terminar: objetos nuevos, barras al máximo, registro/banner limpios y botón Iniciar habilitado.
+- [ ] Abrir y cerrar la vista de resultados sin reiniciar el combate: vista mínima y vuelta probadas por el autor; falta comprobar la versión con columnas (6 fichas, duración en segundos, `Shard of ...` si el arma está rota) y abrir/cerrar varias veces.
+- [ ] Reiniciar tras terminar: objetos nuevos, barras al máximo, registro/banner limpios y botón Iniciar habilitado (aún no existe el botón).
 - [ ] Comprobar que no se duplican listeners, timelines ni motores tras varios reinicios.
-- [ ] Revisar iconos por tipo de arma y armas especiales/Fists.
-- [ ] Verificar que `WeaponBrokenEvent` no rompe la vista mientras se ignora.
-- [ ] Probar escenario 3 vs. 3 y varias ejecuciones seguidas.
+- [x] Revisar iconos por tipo de arma: `PHYSICAL`/`RANGED`/`STAFF` con emoji y nombre; `Fists` y especiales usan el icono de su tipo (limitación aceptada en el MVP).
+- [x] `WeaponBrokenEvent` actualiza el nombre a `Shard of ...` sin romper la vista (observado con `Long Bow`).
+- [x] Ejecutar el escenario 3 vs. 3 de `ScenarioFactory` con iconos y nombre de arma: se ven y el arco roto muestra `Shard of Long Bow` (reportado por el autor el 29/12/2026).
+- [ ] Comprobar en la vista 6 tarjetas (3 por bando), orden de formación con altas invertidas en la fábrica y banner de resultado; varias ejecuciones seguidas.
 - [ ] Comprobar que pulsar Iniciar con el botón deshabilitado no crea un segundo `Timeline`.
 - [ ] Verificar que el combate puede terminar en cualquier tick del paso sin excepciones al salir del bucle.
 - [ ] Comprobar la defensa `IllegalStateException` cuando falta una tarjeta en el mapa.

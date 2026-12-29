@@ -2,7 +2,7 @@
 
 > RPG de mazmorras con combate automático, desarrollado en Java.
 
-**Estado (24/12/2026):** motor funcional; vista de combate JavaFX conectada al motor real (tarjetas, HP decimal, `Timeline`, caídos y banner). Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados y reinicio.
+**Estado (29/12/2026):** motor funcional; vista de combate JavaFX conectada al motor real (tarjetas con icono y nombre de arma, HP decimal, `Timeline`, caídos y banner), escenario 3 vs. 3 en `rpg.setup`, informe `CombatSummary` y vista de resultados opcional con navegación. Pendiente: reinicio.
 
 **Objetivo:** preparación de personajes, combate automático, exploración básica e interfaz JavaFX. Escribir y comprender personalmente el código.
 
@@ -28,7 +28,7 @@
 - [x] Separar registros de consola del motor.
 - [x] Resolver tiempo final, validación inicial y combate infinito.
 - [x] Ejecutar batería temporal de pruebas (10/10).
-- [ ] Primera interfaz JavaFX (vista de combate funcional; faltan iconos, resultados y reinicio).
+- [ ] Primera interfaz JavaFX (vista de combate funcional con iconos y resultados; falta reinicio).
 
 ## Avances
 
@@ -41,6 +41,9 @@
 - [x] Lógica compartida en processTeamAttacks().
 - [x] CombatResult, empate a 60 segundos y prioridad de victoria en el límite.
 - [x] Vista de combate JavaFX conectada al motor: tarjetas reales, HP decimal, `Timeline` 50 ticks/200 ms, caídos atenuados y banner de resultado (24/12/2026).
+- [x] Escenario 3 vs. 3 con fuente única `rpg.setup.ScenarioFactory`/`Scenario` (29/12/2026).
+- [x] Icono por `TypeWeapon` y nombre del arma en `CombatantCard`, con actualización a `Shard of ...` al romperse (`WeaponBrokenEvent`) (29/12/2026).
+- [x] `CombatSummary`/`CombatantSummary` como snapshot inmutable y `ResultsView` con navegación `Ver resultados` / `Volver al combate` mediante `scene.setRoot(...)` (29/12/2026).
 
 ## Interfaz (24/12/2026)
 
@@ -50,9 +53,9 @@
 - [x] Caídos: tarjeta atenuada y marcada con texto `(Caido)`; ambos equipos.
 - [x] Banner inferior de resultado con tiempo simulado; botón Iniciar deshabilitado en combate.
 - [x] Prueba visual (24/12/2026): 1 vs. 1 con Sword/Blade; HP y barras bajan con el motor, Bandit cae marcado y el banner muestra victoria aliada a 4,5 s.
-- [ ] Iconos por `TypeWeapon` (incluye decidir `Fists` y armas especiales).
-- [ ] Escenario 3 vs. 3 y fuente única del escenario (hoy provisional 1 vs. 1 en `TableTest`).
-- [ ] Vista de resultados con `CombatSummary` y navegación `Ver resultados` / `Volver al combate`.
+- [x] Iconos por `TypeWeapon` y nombre del arma; `Fists` y armas especiales usan el icono de su tipo (29/12/2026).
+- [x] Escenario 3 vs. 3 y fuente única en `rpg.setup` (`Scenario`, `ScenarioFactory.createDefault()`), con un arma nueva por combatiente (29/12/2026).
+- [x] Vista de resultados con `CombatSummary` y navegación `Ver resultados` / `Volver al combate` (29/12/2026); versión con columnas compilada, falta comprobación visual final.
 - [ ] Reiniciar mediante reconstrucción desde la fuente única.
 - [ ] Ver [[Interfaz del MVP]], [[Vista de combate JavaFX]] y [[Pendientes técnicos de la interfaz]].
 
