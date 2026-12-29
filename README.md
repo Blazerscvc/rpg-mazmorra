@@ -8,7 +8,7 @@ El proyecto tiene como objetivo profundizar en programación orientada a objetos
 
 ## Estado actual
 
-El motor de combate automático ya es funcional y permite simular enfrentamientos entre equipos desde la consola. La vista de combate en JavaFX ya está conectada al motor: muestra tarjetas con nombre, barra de vida y HP con un decimal, avanza con un `Timeline` proporcional, marca caídos y muestra el resultado en un banner inferior. Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados y reinicio.
+El motor de combate automático ya es funcional y permite simular enfrentamientos entre equipos desde la consola. La vista de combate en JavaFX ya está conectada al motor: escenario 3 vs. 3, tarjetas con nombre, icono y nombre del arma, barra de vida y HP con un decimal, avance con un `Timeline` proporcional, caídos atenuados y marcados, banner de resultado y vista de resultados opcional (**Ver resultados** / **Volver al combate**). Pendiente del MVP visual: reinicio por reconstrucción.
 
 ## Demostración del combate
 
@@ -55,12 +55,14 @@ Los tiempos corresponden a una simulación, no a tiempo real de espera.
 
 ### Interfaz JavaFX (vista de combate)
 
-- Tarjetas por combatiente con nombre, barra de vida y HP numérico con un decimal.
+- Escenario 3 vs. 3 con fuente única en `rpg.setup`: `ScenarioFactory.createDefault()` crea combatientes y armas nuevos en cada llamada.
+- Tarjetas por combatiente con nombre, icono por tipo de arma (`⚔️`, `🏹`, `🔮`) y nombre del arma, barra de vida y HP numérico con un decimal. Al romperse un arma, su nombre pasa a `Shard of ...`.
 - Avance proporcional: `Timeline` de 200 ms que ejecuta 50 ticks de 10 ms del motor (escala en constantes de `TableTest`).
 - `CombatViewListener` sincroniza las tarjetas con los eventos del motor mediante un `Map<Combatant, CombatantCard>`.
 - Los caídos permanecen en su sitio, atenuados y marcados con texto.
 - Banner inferior con victoria, derrota o empate y duración simulada.
-- Pendientes: iconos por tipo de arma, escenario 3 vs. 3 con fuente única, vista de resultados (`CombatSummary`) y reinicio por reconstrucción.
+- Informe final `CombatSummary` (snapshot inmutable con `CombatantSummary` por combatiente) y vista `ResultsView` opcional con resultado, duración en segundos y ambos equipos; navegación con **Ver resultados** / **Volver al combate** sin abrir otra ventana ni reiniciar el combate.
+- Pendiente: botón **Reiniciar** por reconstrucción.
 
 ### Formaciones automáticas
 
@@ -109,7 +111,7 @@ java -cp target/classes rpg.main.Main
 mvn javafx:run
 ```
 
-El plugin `javafx-maven-plugin` está configurado en `pom.xml` con `rpg.ui.TableTest` como clase principal. El escenario de la vista es provisional (1 vs. 1).
+El plugin `javafx-maven-plugin` está configurado en `pom.xml` con `rpg.ui.TableTest` como clase principal. La vista usa por defecto el escenario 3 vs. 3 de `ScenarioFactory`.
 
 ### Desde IntelliJ IDEA
 
@@ -127,7 +129,7 @@ Abrir el proyecto, cargar la configuración de Maven y ejecutar el método `main
 
 ### Fase 2 — MVP jugable
 
-- [ ] Interfaz gráfica inicial con JavaFX (en curso: vista de combate funcional; faltan iconos, resultados y reinicio).
+- [ ] Interfaz gráfica inicial con JavaFX (en curso: vista de combate 3 vs. 3, iconos, informe y resultados funcionales; falta reinicio).
 - [ ] Preparación del equipo antes del combate.
 - [ ] Exploración sencilla de mazmorras.
 - [ ] Progresión básica y recompensas.
